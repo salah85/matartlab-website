@@ -66,7 +66,7 @@
     <div class="reveal"><span class="eyebrow" data-i18n="home.about.eyebrow"></span><h2 data-i18n="home.about.title"></h2>
       <p class="muted" data-i18n="home.about.text"></p>
       <div class="stats"><div><b>16</b><span data-i18n="stat.gen"></span></div><div><b id="n-img">80+</b><span data-i18n="stat.img"></span></div>
-        <div><b>8</b><span data-i18n="stat.tools"></span></div></div>
+        <div><b id="n-tools">8</b><span data-i18n="stat.tools"></span></div></div>
       <p style="margin-top:28px"><a class="btn btn-ghost" href="about.html" data-i18n="home.about.more"></a>
         <a class="btn btn-ghost insta" href="https://www.instagram.com/matartlab/" target="_blank" rel="noopener" data-i18n="ins"></a></p></div>
     <div class="art reveal"><img id="feature-img" src="assets/img/feature.jpg" alt="MatArt Lab" loading="lazy"></div>
@@ -74,11 +74,15 @@
 </section>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const G = window.MatArtGallery || [], strip = document.getElementById("strip");
-  const pickIdx = window.MatArtFeatured || G.slice(0, 6).map((_, i) => i);
-  pickIdx.slice(0, 6).forEach(i => { const g = G[i]; if (!g) return;
+  const ALL = window.MatArtGallery || [], G = MatArt.visibleGallery(), strip = document.getElementById("strip");
+  const feat = (window.MatArtFeatured || []).map(i => ALL[i]).filter(g => g && G.includes(g));
+  G.forEach(g => { if (feat.length < 6 && !feat.includes(g)) feat.push(g); });
+  feat.slice(0, 6).forEach(g => {
     const a = document.createElement("a"); a.href = "gallery.html"; a.innerHTML = `<img src="${g.thumb}" alt="" loading="lazy">`; strip.append(a); });
   document.getElementById("n-img").textContent = G.length;
+  document.getElementById("n-tools").textContent = MatArtCreators.list.length;
+  document.querySelectorAll("canvas[data-tool]").forEach(cv => {
+    if (!MatArtCreators.list.some(c => c.id === cv.dataset.tool)) cv.closest(".tool-card").remove(); });
   const fill = () => {
     document.querySelectorAll("[data-tool-name]").forEach(el => {
       const c = MatArtCreators.list.find(x => x.id === el.dataset.toolName); el.textContent = MatArt.pick(c.name); });
@@ -88,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fill(); document.addEventListener("langchange", fill);
 });
 </script>
+<script src="assets/js/config.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/gallery-data.js"></script>
 <script src="assets/js/creators.js"></script>

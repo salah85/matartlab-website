@@ -9,6 +9,9 @@ Plain HTML, CSS and JavaScript – no build step, no external services, no cooki
 - `create.html` – the studio: 8 creators in `assets/js/creators.js`
 - `about.html`, `impressum.html`, `privacy.html`, `404.html`
 
+## Show or hide things
+Open `assets/js/config.js` and switch creators, gallery series or single pictures between `true` and `false`.
+
 ## Add pictures
 1. Put a 1080×1080 JPEG into `assets/img/gallery/` and a 540×540 copy with the same name into `assets/img/thumbs/`.
 2. Add an entry to `assets/js/gallery-data.js`.

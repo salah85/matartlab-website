@@ -41,6 +41,40 @@
     });
   };
 
+  // watermark: logo + "MatArt Lab" + web address, bottom right (always on downloads)
+  let _logo = null;
+  function logo() {
+    if (_logo) return _logo;
+    _logo = new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "assets/img/logo.png"; });
+    return _logo;
+  }
+  ML.watermark = async function (cv) {
+    const W = (window.MatArtConfig && window.MatArtConfig.watermark) || {};
+    const size = cv.width, ctx = cv.getContext("2d"), pad = size / 34;
+    const fs = Math.round(size / 40), fs2 = Math.round(size / 62);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over"; ctx.filter = "none"; ctx.globalAlpha = 0.85;
+    ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    ctx.shadowColor = "rgba(0,0,0,0.75)"; ctx.shadowBlur = size / 160;
+    const x = size - pad, y2 = size - pad, y1 = y2 - fs2 * 1.45;
+    ctx.fillStyle = "#ffffff"; ctx.font = `600 ${fs}px Poppins, sans-serif`;
+    ctx.fillText(W.text || "MatArt Lab", x, y1);
+    ctx.fillStyle = "#46e6ff"; ctx.font = `500 ${fs2}px Inter, sans-serif`;
+    ctx.fillText(W.url || "matartlab.com", x, y2);
+    if (W.logo !== false) {
+      const im = await logo();
+      if (im) {
+        ctx.font = `600 ${fs}px Poppins, sans-serif`;
+        const tw = Math.max(ctx.measureText(W.text || "MatArt Lab").width, 1);
+        const ls = fs * 2.3;
+        ctx.shadowBlur = 0; ctx.globalAlpha = 0.9;
+        ctx.drawImage(im, x - tw - ls - fs * 0.35, y2 - ls + fs2 * 0.1, ls, ls);
+      }
+    }
+    ctx.restore();
+  };
+
   ML.defaults = (c) => Object.fromEntries(c.params.map(p => [p.id, p.v]));
 
   function initStudio() {
@@ -135,13 +169,7 @@
       const size = parseInt($("#dl-size").value, 10), btn = $("#btn-download");
       btn.disabled = true;
       const cv = await ML.renderFull(cur, Object.assign({}, P), size, (pr) => { status.textContent = "⬇ " + Math.round(pr * 100) + " %"; });
-      if ($("#sign").checked) {
-        const ctx = cv.getContext("2d");
-        ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 0.85; ctx.filter = "none";
-        ctx.font = `600 ${Math.round(size / 42)}px Poppins, sans-serif`;
-        ctx.textAlign = "right"; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#46e6ff"; ctx.shadowBlur = size / 90;
-        ctx.fillText("MatArt Lab", size - size / 36, size - size / 36);
-      }
+      await ML.watermark(cv);
       cv.toBlob((blob) => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);

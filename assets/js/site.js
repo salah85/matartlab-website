@@ -28,7 +28,7 @@
       "create.eyebrow": "Studio", "create.title": "Create",
       "create.text": "Choose a creator, change the numbers and watch the image appear. Download it when you like it.",
       "create.redraw": "Redraw", "create.random": "Surprise me", "create.download": "Download PNG",
-      "create.sign": "Add “MatArt Lab” signature", "create.settings": "Settings", "create.presets": "Ideas",
+      "create.sign": "Downloads carry a small MatArt Lab watermark.", "create.settings": "Settings", "create.presets": "Ideas",
       "create.drawing": "drawing …", "create.done": "done", "create.size": "Size",
       "about.eyebrow": "About", "about.title": "About MatArt Lab",
       "about.p1": "MatArt Lab is a channel about the beauty hidden in mathematics and physics. Every film starts with an equation or a law of nature – a pendulum, a vibrating plate, a ray of light, a growing crystal – and lets it draw.",
@@ -62,7 +62,7 @@
       "create.eyebrow": "Studio", "create.title": "Erstellen",
       "create.text": "Wähle einen Generator, ändere die Zahlen und sieh zu, wie das Bild entsteht. Lade es herunter, wenn es dir gefällt.",
       "create.redraw": "Neu zeichnen", "create.random": "Überrasch mich", "create.download": "PNG herunterladen",
-      "create.sign": "Signatur „MatArt Lab“ hinzufügen", "create.settings": "Einstellungen", "create.presets": "Ideen",
+      "create.sign": "Downloads tragen ein kleines MatArt-Lab-Wasserzeichen.", "create.settings": "Einstellungen", "create.presets": "Ideen",
       "create.drawing": "zeichnet …", "create.done": "fertig", "create.size": "Größe",
       "about.eyebrow": "Über", "about.title": "Über MatArt Lab",
       "about.p1": "MatArt Lab ist ein Kanal über die Schönheit, die in Mathematik und Physik steckt. Jeder Film beginnt mit einer Gleichung oder einem Naturgesetz – einem Pendel, einer schwingenden Platte, einem Lichtstrahl, einem wachsenden Kristall – und lässt es zeichnen.",
@@ -82,6 +82,10 @@
   const ML = window.MatArt = window.MatArt || {};
   ML.lang = detectLang();
   ML.t = (k) => (T[ML.lang] && T[ML.lang][k]) || T.en[k] || k;
+  ML.visibleGallery = () => {
+    const cfg = window.MatArtConfig || {}, ser = cfg.gallery || {}, hide = cfg.hidePictures || [];
+    return (window.MatArtGallery || []).filter(g => ser[g.key] !== false && !hide.some(h => h && g.src.includes(h)));
+  };
   ML.pick = (o) => (o && typeof o === "object") ? (o[ML.lang] || o.en) : o;
 
   function applyLang() {

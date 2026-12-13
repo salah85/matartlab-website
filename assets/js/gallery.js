@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   document.addEventListener("DOMContentLoaded", () => {
-    const ML = window.MatArt, G = window.MatArtGallery || [];
+    const ML = window.MatArt, G = ML.visibleGallery();
     const chips = document.getElementById("chips"), grid = document.getElementById("masonry");
     let filter = "all", shown = G;
     const lb = ML.lightbox(G);

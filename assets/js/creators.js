@@ -646,5 +646,6 @@
     }
   });
 
-  window.MatArtCreators = { list: C, PALETTES, pal };
+  const CFG = (window.MatArtConfig && window.MatArtConfig.creators) || {};
+  window.MatArtCreators = { list: C.filter(x => CFG[x.id] !== false), all: C, PALETTES, pal };
 })();
