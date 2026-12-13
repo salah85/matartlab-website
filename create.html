@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Create – MatArt Lab" data-de="Erstellen – MatArt Lab">Create – MatArt Lab</title>
+<meta name="description" content="MatArt Lab – mathematics and physics turned into art: animations, pictures and online image creators.">
+<meta property="og:title" content="Create – MatArt Lab">
+<meta property="og:description" content="MatArt Lab – mathematics and physics turned into art: animations, pictures and online image creators.">
+<meta property="og:image" content="https://matartlab.com/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="create">
+<div class="wrap" style="padding-top:34px">
+  <span class="eyebrow" data-i18n="create.eyebrow"></span>
+  <h1 style="font-size:clamp(2rem,4vw,3rem)"><span data-i18n="create.title"></span>: <span id="tool-name" style="color:var(--cyan)"></span></h1>
+  <p class="muted" data-i18n="create.text" style="max-width:640px"></p>
+  <div class="studio">
+    <div class="tools-list" id="tools"></div>
+    <div class="stage">
+      <div class="canvas-box"><canvas id="stage" width="1080" height="1080"></canvas><div class="progress"></div></div>
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm" id="btn-redraw">↻ <span data-i18n="create.redraw"></span></button>
+        <button class="btn btn-ghost btn-sm" id="btn-random">🎲 <span data-i18n="create.random"></span></button>
+        <span class="muted" id="status" style="margin-left:auto;align-self:center;font-size:.85rem"></span>
+      </div>
+      <div class="dl-row">
+        <select id="dl-size" aria-label="Size"><option value="1080">1080 × 1080</option><option value="2160">2160 × 2160</option></select>
+        <button class="btn btn-primary btn-sm" id="btn-download">⬇ <span data-i18n="create.download"></span></button>
+        <label class="muted" style="font-size:.85rem;display:flex;gap:7px;align-items:center"><input type="checkbox" id="sign" checked> <span data-i18n="create.sign"></span></label>
+      </div>
+      <p class="tool-info" id="tool-info"></p>
+    </div>
+    <div class="panel" id="controls"></div>
+  </div>
+</div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/creators.js"></script>
+<script src="assets/js/studio.js"></script>
+</body>
+</html>

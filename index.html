@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="MatArt Lab – Mathematics you can watch" data-de="MatArt Lab – Mathematik, die man sehen kann">MatArt Lab – Mathematics you can watch</title>
+<meta name="claude:search" content="The MatArt Lab website: a dark, glowing home page with a live harmonograph drawing, a gallery of mathematical art and a studio where visitors make spirograph, harmonograph, Chladni, snowflake, attractor, fern, superformula and string-art images in the browser. English and German.">
+<meta name="description" content="MatArt Lab – mathematics and physics turned into art: animations, pictures and online image creators.">
+<meta property="og:title" content="MatArt Lab – Mathematics you can watch">
+<meta property="og:description" content="MatArt Lab – mathematics and physics turned into art: animations, pictures and online image creators.">
+<meta property="og:image" content="https://matartlab.com/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="wrap"><div class="hero-copy">
+    <span class="eyebrow" data-i18n="home.eyebrow"></span>
+    <h1 data-i18n="home.title"></h1>
+    <p class="lead" data-i18n="home.lead"></p>
+    <div class="cta"><a class="btn btn-primary" href="create.html" data-i18n="home.cta1"></a>
+      <a class="btn btn-ghost" href="gallery.html" data-i18n="home.cta2"></a></div>
+  </div></div>
+  <div class="hero-note" data-i18n="home.note"></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow" data-i18n="home.works.eyebrow"></span><h2 data-i18n="home.works.title"></h2>
+      <p class="muted" data-i18n="home.works.text"></p></div><a href="gallery.html" data-i18n="home.works.all"></a></div>
+    <div class="strip reveal" id="strip"></div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent,#0a0f1c80,transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow" data-i18n="home.create.eyebrow"></span><h2 data-i18n="home.create.title"></h2>
+      <p class="muted" data-i18n="home.create.text"></p></div></div>
+    <div class="grid-tools">
+      <a class="tool-card reveal" href="create.html#spirograph"><canvas data-tool="spirograph" data-preset="4" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="spirograph"></h3><p data-tool-info="spirograph"></p></div></a>
+      <a class="tool-card reveal" href="create.html#harmonograph"><canvas data-tool="harmonograph" data-preset="0" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="harmonograph"></h3><p data-tool-info="harmonograph"></p></div></a>
+      <a class="tool-card reveal" href="create.html#chladni"><canvas data-tool="chladni" data-preset="3" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="chladni"></h3><p data-tool-info="chladni"></p></div></a>
+      <a class="tool-card reveal" href="create.html#snowflake"><canvas data-tool="snowflake" data-preset="0" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="snowflake"></h3><p data-tool-info="snowflake"></p></div></a>
+      <a class="tool-card reveal" href="create.html#clifford"><canvas data-tool="clifford" data-preset="0" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="clifford"></h3><p data-tool-info="clifford"></p></div></a>
+      <a class="tool-card reveal" href="create.html#fern"><canvas data-tool="fern" data-preset="0" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="fern"></h3><p data-tool-info="fern"></p></div></a>
+      <a class="tool-card reveal" href="create.html#superformula"><canvas data-tool="superformula" data-preset="0" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="superformula"></h3><p data-tool-info="superformula"></p></div></a>
+      <a class="tool-card reveal" href="create.html#stringart"><canvas data-tool="stringart" data-preset="2" width="468" height="360"></canvas>
+        <span class="go">▶</span><div class="body"><h3 data-tool-name="stringart"></h3><p data-tool-info="stringart"></p></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap feature">
+    <div class="reveal"><span class="eyebrow" data-i18n="home.about.eyebrow"></span><h2 data-i18n="home.about.title"></h2>
+      <p class="muted" data-i18n="home.about.text"></p>
+      <div class="stats"><div><b>16</b><span data-i18n="stat.gen"></span></div><div><b id="n-img">80+</b><span data-i18n="stat.img"></span></div>
+        <div><b>8</b><span data-i18n="stat.tools"></span></div></div>
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="about.html" data-i18n="home.about.more"></a>
+        <a class="btn btn-ghost insta" href="https://www.instagram.com/matartlab/" target="_blank" rel="noopener" data-i18n="ins"></a></p></div>
+    <div class="art reveal"><img id="feature-img" src="assets/img/feature.jpg" alt="MatArt Lab" loading="lazy"></div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const G = window.MatArtGallery || [], strip = document.getElementById("strip");
+  const pickIdx = window.MatArtFeatured || G.slice(0, 6).map((_, i) => i);
+  pickIdx.slice(0, 6).forEach(i => { const g = G[i]; if (!g) return;
+    const a = document.createElement("a"); a.href = "gallery.html"; a.innerHTML = `<img src="${g.thumb}" alt="" loading="lazy">`; strip.append(a); });
+  document.getElementById("n-img").textContent = G.length;
+  const fill = () => {
+    document.querySelectorAll("[data-tool-name]").forEach(el => {
+      const c = MatArtCreators.list.find(x => x.id === el.dataset.toolName); el.textContent = MatArt.pick(c.name); });
+    document.querySelectorAll("[data-tool-info]").forEach(el => {
+      const c = MatArtCreators.list.find(x => x.id === el.dataset.toolInfo); el.textContent = MatArt.pick(c.info).split(". ")[0].replace(/\.$/, "") + "."; });
+  };
+  fill(); document.addEventListener("langchange", fill);
+});
+</script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/gallery-data.js"></script>
+<script src="assets/js/creators.js"></script>
+<script src="assets/js/studio.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
