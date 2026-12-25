@@ -10,16 +10,19 @@ window.MatArtConfig = {
     spirograph:   true,
     harmonograph: true,
     chladni:      true,
-    snowflake:    false,   // growing snowflake – not posted on Instagram yet
+    snowflake:    true,    // growing snowflake
     clifford:     true,
     fern:         true,
     superformula: true,
     stringart:    true,
+    circles:      true,    // spinning circles (Fourier) draw a picture
+    celtic:       true,    // Celtic knot weaver
   },
 
   // ---- picture series in the gallery (and on the home page) ----
   gallery: {
-    christmas_lab:       false,   // Christmas Lab (snowflakes, trees …) – not posted yet
+    fourier_drawing:     true,    // Spinning circles (Fourier)
+    christmas_lab:       true,    // Christmas Lab (snowflakes, trees …)
     light_cavity:        true,
     spirograph:          true,
     celtic_knot:         true,

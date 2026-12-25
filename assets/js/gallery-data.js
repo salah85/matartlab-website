@@ -953,6 +953,366 @@ window.MatArtGallery = [
 },
 "w": 540,
 "h": 540
+},
+{
+"src": "assets/img/gallery/circles-eiffel-tower-drawing.jpg",
+"thumb": "assets/img/thumbs/circles-eiffel-tower-drawing.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Eiffel Tower, drawn by 500 circles",
+"de": "Eiffelturm, gezeichnet von 500 Kreisen"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-3d-endless-knot.jpg",
+"thumb": "assets/img/thumbs/celtic-3d-endless-knot.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "3D endless knot",
+"de": "Endloser Knoten in 3D"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/christmas-fractal-fir-with-lights.jpg",
+"thumb": "assets/img/thumbs/christmas-fractal-fir-with-lights.jpg",
+"key": "christmas_lab",
+"series": {
+"en": "Christmas Lab",
+"de": "Weihnachtslabor"
+},
+"title": {
+"en": "Fractal fir with lights",
+"de": "Fraktale Tanne mit Lichtern"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/circles-christmas-tree.jpg",
+"thumb": "assets/img/thumbs/circles-christmas-tree.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Christmas tree from spinning circles",
+"de": "Weihnachtsbaum aus drehenden Kreisen"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-3d-trinity-knot-gold.jpg",
+"thumb": "assets/img/thumbs/celtic-3d-trinity-knot-gold.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "3D trinity knot in gold",
+"de": "Dreifaltigkeitsknoten in Gold (3D)"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/christmas-snowflake-stellar-dendrite.jpg",
+"thumb": "assets/img/thumbs/christmas-snowflake-stellar-dendrite.jpg",
+"key": "christmas_lab",
+"series": {
+"en": "Christmas Lab",
+"de": "Weihnachtslabor"
+},
+"title": {
+"en": "Snowflake: stellar dendrite",
+"de": "Schneeflocke: Sternendendrit"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/circles-snowflake.jpg",
+"thumb": "assets/img/thumbs/circles-snowflake.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Snowflake from circles",
+"de": "Schneeflocke aus Kreisen"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-star-silk-turbo.jpg",
+"thumb": "assets/img/thumbs/celtic-star-silk-turbo.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "Celtic star, silk ribbon",
+"de": "Keltischer Stern, Seidenband"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/christmas-feathery-snowflake-gold.jpg",
+"thumb": "assets/img/thumbs/christmas-feathery-snowflake-gold.jpg",
+"key": "christmas_lab",
+"series": {
+"en": "Christmas Lab",
+"de": "Weihnachtslabor"
+},
+"title": {
+"en": "Feathery snowflake",
+"de": "Gefiederte Schneeflocke"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/circles-celtic-trinity-knot.jpg",
+"thumb": "assets/img/thumbs/circles-celtic-trinity-knot.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Trinity knot from circles",
+"de": "Dreifaltigkeitsknoten aus Kreisen"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-3d-square-aqua-glass.jpg",
+"thumb": "assets/img/thumbs/celtic-3d-square-aqua-glass.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "3D Celtic square, aqua glass",
+"de": "Keltisches Quadrat, Aqua-Glas (3D)"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/christmas-golden-spiral-tree.jpg",
+"thumb": "assets/img/thumbs/christmas-golden-spiral-tree.jpg",
+"key": "christmas_lab",
+"series": {
+"en": "Christmas Lab",
+"de": "Weihnachtslabor"
+},
+"title": {
+"en": "Golden-spiral tree",
+"de": "Baum aus der goldenen Spirale"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/circles-heart-12-circles.jpg",
+"thumb": "assets/img/thumbs/circles-heart-12-circles.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Heart with only 12 circles",
+"de": "Herz aus nur 12 Kreisen"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-3d-heart-rose.jpg",
+"thumb": "assets/img/thumbs/celtic-3d-heart-rose.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "3D Celtic heart in rose",
+"de": "Keltisches Herz in Rosé (3D)"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/christmas-snowflake-plate-fern-arms.jpg",
+"thumb": "assets/img/thumbs/christmas-snowflake-plate-fern-arms.jpg",
+"key": "christmas_lab",
+"series": {
+"en": "Christmas Lab",
+"de": "Weihnachtslabor"
+},
+"title": {
+"en": "Snowflake: plate with fern arms",
+"de": "Schneeflocke: Platte mit Farnarmen"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/circles-statue-of-liberty.jpg",
+"thumb": "assets/img/thumbs/circles-statue-of-liberty.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Statue of Liberty",
+"de": "Freiheitsstatue"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-star-metal-gold.jpg",
+"thumb": "assets/img/thumbs/celtic-star-metal-gold.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "Celtic star in gold metal",
+"de": "Keltischer Stern in Goldmetall"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/christmas-bare-tree-fairy-lights.jpg",
+"thumb": "assets/img/thumbs/christmas-bare-tree-fairy-lights.jpg",
+"key": "christmas_lab",
+"series": {
+"en": "Christmas Lab",
+"de": "Weihnachtslabor"
+},
+"title": {
+"en": "Bare fractal tree with fairy lights",
+"de": "Kahler Fraktalbaum mit Lichterkette"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/circles-taj-mahal-blueprint.jpg",
+"thumb": "assets/img/thumbs/circles-taj-mahal-blueprint.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Taj Mahal on blueprint",
+"de": "Taj Mahal auf Blaupause"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-star-stained-glass.jpg",
+"thumb": "assets/img/thumbs/celtic-star-stained-glass.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "Celtic star, stained glass",
+"de": "Keltischer Stern, Buntglas"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/christmas-string-art-star.jpg",
+"thumb": "assets/img/thumbs/christmas-string-art-star.jpg",
+"key": "christmas_lab",
+"series": {
+"en": "Christmas Lab",
+"de": "Weihnachtslabor"
+},
+"title": {
+"en": "String-art star",
+"de": "Fadenstern"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/circles-celtic-heart.jpg",
+"thumb": "assets/img/thumbs/circles-celtic-heart.jpg",
+"key": "fourier_drawing",
+"series": {
+"en": "Spinning circles (Fourier)",
+"de": "Drehende Kreise (Fourier)"
+},
+"title": {
+"en": "Celtic heart from circles",
+"de": "Keltisches Herz aus Kreisen"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-holographic-rosette.jpg",
+"thumb": "assets/img/thumbs/celtic-holographic-rosette.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "Holographic rosette",
+"de": "Holografische Rosette"
+},
+"w": 540,
+"h": 540
+},
+{
+"src": "assets/img/gallery/celtic-golden-metal-knot.jpg",
+"thumb": "assets/img/thumbs/celtic-golden-metal-knot.jpg",
+"key": "celtic_knot",
+"series": {
+"en": "Celtic knots",
+"de": "Keltische Knoten"
+},
+"title": {
+"en": "Golden metal knot",
+"de": "Goldener Metallknoten"
+},
+"w": 540,
+"h": 540
 }
 ];
-window.MatArtFeatured = [37, 27, 64, 3, 30, 5];
+window.MatArtFeatured = [68, 69, 70, 71, 37, 27];

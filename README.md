@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript – no build step, no external services, no cooki
 ## Pages
 - `index.html` – home (live harmonograph, selected works, studio cards)
 - `gallery.html` – all pictures (data in `assets/js/gallery-data.js`, images in `assets/img/gallery` + `thumbs`)
-- `create.html` – the studio: 8 creators in `assets/js/creators.js`
+- `create.html` – the studio: 10 creators in `assets/js/creators.js` (shapes for Spinning circles in `circles-shapes.js`, knots in `knot-shapes.js`, both taken from the MatArt Lab apps)
 - `about.html`, `impressum.html`, `privacy.html`, `404.html`
 
 ## Show or hide things

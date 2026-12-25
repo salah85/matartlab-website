@@ -646,6 +646,270 @@
     }
   });
 
+  // ================= 9. Spinning circles (Fourier) =================
+  const CIRC_SHAPES = [
+    ["xmas_tree", "Christmas tree", "Weihnachtsbaum"], ["flake_fern", "Snowflake (fern arms)", "Schneeflocke (Farnarme)"],
+    ["flake_plate", "Snowflake (star plate)", "Schneeflocke (Sternplatte)"], ["star", "Star", "Stern"], ["heart", "Heart", "Herz"],
+    ["eiffel", "Eiffel Tower", "Eiffelturm"], ["liberty", "Statue of Liberty", "Freiheitsstatue"], ["bigben", "Big Ben", "Big Ben"],
+    ["pisa", "Leaning Tower of Pisa", "Schiefer Turm von Pisa"], ["taj", "Taj Mahal", "Taj Mahal"],
+    ["brandenburg", "Brandenburg Gate", "Brandenburger Tor"], ["k_trinity", "Celtic trinity knot", "Keltischer Dreifaltigkeitsknoten"],
+    ["k_trinity_c", "Trinity knot with circle", "Dreifaltigkeitsknoten mit Kreis"], ["k_heart", "Celtic heart", "Keltisches Herz"],
+    ["k_endless", "Endless knot", "Endloser Knoten"], ["k_dara", "Dara knot", "Dara-Knoten"], ["k_star", "Celtic star", "Keltischer Stern"],
+  ];
+  const _circCache = {};
+  function circShape(id) {                  // -> {x, y (Float64Array, y down), hid (Uint8Array)}
+    if (_circCache[id]) return _circCache[id];
+    const S = (window.MatArtCircleShapes || {})[id] || (window.MatArtCircleShapes || {}).star;
+    if (!S) return null;
+    const bin = atob(S.d), buf = new ArrayBuffer(bin.length), u8 = new Uint8Array(buf);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const q = new Int16Array(buf), n = S.n, x = new Float64Array(n), y = new Float64Array(n), hid = new Uint8Array(n);
+    for (let i = 0; i < n; i++) { x[i] = q[2 * i] / 30000; y[i] = -q[2 * i + 1] / 30000; }
+    S.h.forEach(([a, b]) => { for (let i = a; i < b; i++) hid[i] = 1; });
+    return (_circCache[id] = { x, y, hid, n });
+  }
+  function circCoeffs(sh) {                 // discrete Fourier transform: one circle per frequency
+    if (sh.co) return sh.co;
+    const n = sh.n, co = [];
+    for (let k = -Math.floor(n / 2) + 1; k <= Math.floor(n / 2); k++) {
+      let re = 0, im = 0;
+      for (let j = 0; j < n; j++) {
+        const a = -TAU * k * j / n, c = Math.cos(a), s = Math.sin(a);
+        re += sh.x[j] * c - sh.y[j] * s; im += sh.x[j] * s + sh.y[j] * c;
+      }
+      re /= n; im /= n;
+      co.push({ k, re, im, r: Math.hypot(re, im) });
+    }
+    co.sort((a, b) => b.r - a.r);
+    return (sh.co = co);
+  }
+  C.push({
+    id: "circles", icon: "◍",
+    name: { en: "Spinning circles (Fourier)", de: "Drehende Kreise (Fourier)" },
+    info: { en: "Circles of different sizes spin at different speeds, each on the rim of the one before. The tip of the last circle draws a picture – with enough circles, any outline. This is a Fourier series.",
+            de: "Kreise verschiedener Größe drehen sich verschieden schnell, jeder auf dem Rand des vorigen. Die Spitze des letzten Kreises zeichnet ein Bild – mit genug Kreisen jede Umrisslinie. Das ist eine Fourier-Reihe." },
+    params: [
+      { id: "shape", type: "select", v: "xmas_tree", l: { en: "Picture", de: "Bild" }, o: CIRC_SHAPES.map(([v, en, de]) => ({ v, l: { en, de } })) },
+      { id: "n", type: "range", min: 1, max: 300, step: 1, v: 150, l: { en: "Number of circles", de: "Anzahl der Kreise" } },
+      { id: "secs", type: "range", min: 3, max: 30, step: 1, v: 10, l: { en: "Drawing time (s)", de: "Zeichendauer (s)" } },
+      { id: "width", type: "range", min: 0.5, max: 6, step: 0.1, v: 2.4, l: { en: "Line width", de: "Linienbreite" } },
+      { id: "pal", type: "select", v: "ice", l: { en: "Colours", de: "Farben" }, o: palOpts() },
+      { id: "bg", type: "color", v: "#05070d", l: { en: "Background", de: "Hintergrund" } },
+      { id: "glow", type: "check", v: true, l: { en: "Glowing lines", de: "Leuchtende Linien" } },
+      { id: "circ", type: "check", v: true, l: { en: "Show the circles", de: "Kreise zeigen" } },
+      { id: "keep", type: "check", v: false, l: { en: "Keep the circles in the finished picture", de: "Kreise im fertigen Bild behalten" } },
+    ],
+    presets: [
+      { n: { en: "Christmas tree", de: "Weihnachtsbaum" }, v: { shape: "xmas_tree", n: 150, pal: "xmas" } },
+      { n: { en: "Snowflake", de: "Schneeflocke" }, v: { shape: "flake_fern", n: 220, pal: "ice" } },
+      { n: { en: "Eiffel Tower", de: "Eiffelturm" }, v: { shape: "eiffel", n: 300, pal: "ice", width: 2 } },
+      { n: { en: "Heart, 12 circles", de: "Herz, 12 Kreise" }, v: { shape: "heart", n: 12, pal: "sunset", keep: true } },
+      { n: { en: "Celtic trinity", de: "Keltische Dreifaltigkeit" }, v: { shape: "k_trinity", n: 200, pal: "gold" } },
+      { n: { en: "Golden star", de: "Goldener Stern" }, v: { shape: "star", n: 40, pal: "gold", keep: true } },
+    ],
+    random: () => ({ shape: pick(CIRC_SHAPES)[0], n: pick([8, 20, 40, 80, 150, 250, 300]), pal: pick(Object.keys(PALETTES)), keep: Math.random() < 0.4 }),
+    create(ctx, W, P) {
+      const sh = circShape(P.shape);
+      if (!sh) { clear(ctx, W, P.bg); return { step: () => 1 }; }
+      const co = circCoeffs(sh).slice(0, Math.max(1, P.n | 0));
+      const M = 2400, sc = 0.80 * W, cx = W / 2, cy = W / 2;
+      const tx = new Float32Array(M + 1), ty = new Float32Array(M + 1), hid = new Uint8Array(M + 1);
+      for (let m = 0; m <= M; m++) {                 // where the pen is at every moment
+        const t = m / M; let x = 0, y = 0;
+        for (const c of co) { const a = TAU * c.k * t, cs = Math.cos(a), sn = Math.sin(a); x += c.re * cs - c.im * sn; y += c.re * sn + c.im * cs; }
+        tx[m] = cx + x * sc; ty[m] = cy + y * sc;
+        hid[m] = sh.hid[Math.min(sh.n - 1, Math.floor(t * sh.n))];
+      }
+      const lw = P.width * W / 1080, t0 = { v: 0 };
+      function drawTrace(upto) {
+        ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = lw;
+        ctx.globalCompositeOperation = P.glow ? "lighter" : "source-over";
+        const CH = 12;
+        for (let a = 0; a < upto; a += CH) {
+          const b = Math.min(upto, a + CH);
+          ctx.beginPath(); let open = false;
+          for (let m = a; m < b; m++) {
+            if (hid[m] || hid[m + 1]) { open = false; continue; }
+            if (!open) { ctx.moveTo(tx[m], ty[m]); open = true; }
+            ctx.lineTo(tx[m + 1], ty[m + 1]);
+          }
+          const c = pal(P.pal, 0.25 + 0.75 * (a / M));
+          if (P.glow) { ctx.strokeStyle = rgb(c, 0.22); ctx.lineWidth = lw * 3.2; ctx.stroke(); ctx.lineWidth = lw; }
+          ctx.strokeStyle = rgb(c, 0.95); ctx.stroke();
+        }
+      }
+      function drawCircles(t) {
+        ctx.globalCompositeOperation = "source-over";
+        let x = cx, y = cy;
+        const big = co.length > 60 ? 60 : co.length;          // the small ones are too small to see
+        ctx.lineWidth = Math.max(1, W / 900);
+        for (let i = 0; i < co.length; i++) {
+          const c = co[i], a = TAU * c.k * t, r = c.r * sc;
+          const nx = x + (c.re * Math.cos(a) - c.im * Math.sin(a)) * sc, ny = y + (c.re * Math.sin(a) + c.im * Math.cos(a)) * sc;
+          if (i < big && r > 0.6) {
+            const col = pal("rainbow", (i * 0.137) % 1);
+            ctx.strokeStyle = rgb(col, 0.28 + 0.3 * (1 - i / big));
+            ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
+            ctx.strokeStyle = "rgba(255,255,255,0.55)";
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
+          }
+          x = nx; y = ny;
+        }
+        ctx.fillStyle = "#fff6c8"; ctx.shadowColor = "#ffd46e"; ctx.shadowBlur = W / 60;
+        ctx.beginPath(); ctx.arc(x, y, Math.max(2.5, W / 220), 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
+      }
+      return {
+        step() {
+          let pr = 1;
+          if (!P._fast) { const now = performance.now(); if (!t0.v) t0.v = now; pr = Math.min(1, (now - t0.v) / (P.secs * 1000)); }
+          clear(ctx, W, P.bg);
+          const upto = Math.round(pr * M);
+          drawTrace(upto);
+          if (P.circ && (pr < 1 || P.keep)) drawCircles(pr >= 1 ? 0 : upto / M);
+          return pr;
+        }
+      };
+    }
+  });
+
+  // ================= 10. Celtic knot =================
+  const KNOT_LIST = [
+    ["trinity", "Trinity knot", "Dreifaltigkeitsknoten"], ["trinity_c", "Trinity with circle", "Dreifaltigkeit mit Kreis"],
+    ["quaternary", "Quaternary knot", "Vierpassknoten"], ["solomon", "Solomon's knot", "Salomonsknoten"],
+    ["endless", "Endless knot", "Endloser Knoten"], ["square", "Square knot (Book of Kells)", "Quadratknoten (Book of Kells)"],
+    ["dara", "Dara knot", "Dara-Knoten"], ["heart", "Celtic heart", "Keltisches Herz"], ["cross", "Celtic cross", "Keltisches Kreuz"],
+    ["shield", "Round shield", "Runder Schild"], ["flower", "Eight-petal flower", "Achtblättrige Blume"],
+    ["ring", "Woven ring", "Geflochtener Ring"], ["rosette", "Mandala rosette", "Mandala-Rosette"], ["star8", "8-point star", "Achtzackiger Stern"],
+  ];
+  const _knotCache = {};
+  function knotData(id) {
+    if (_knotCache[id]) return _knotCache[id];
+    const K = (window.MatArtKnots || {})[id] || (window.MatArtKnots || {}).trinity;
+    if (!K) return null;
+    const loops = K.l.map(b64 => {
+      const bin = atob(b64), buf = new ArrayBuffer(bin.length), u8 = new Uint8Array(buf);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const q = new Int16Array(buf), n = q.length / 3, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
+      for (let i = 0; i < n; i++) { x[i] = q[3 * i] / 30000; y[i] = q[3 * i + 1] / 30000; z[i] = q[3 * i + 2] / 1000; }
+      return { x, y, z, n };
+    });
+    return (_knotCache[id] = { loops, w: K.w });
+  }
+  const mix = (a, b, f) => [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * f));
+  C.push({
+    id: "celtic", icon: "☘",
+    name: { en: "Celtic knot", de: "Keltischer Knoten" },
+    info: { en: "One or more endless bands weave over and under each other – never two overs or two unders in a row. Every knot here is built on a grid of crossings, like the old Celtic patterns.",
+            de: "Ein oder mehrere endlose Bänder laufen abwechselnd über- und untereinander – nie zweimal hintereinander oben oder unten. Jeder Knoten hier ist auf einem Gitter aus Kreuzungen gebaut, wie die alten keltischen Muster." },
+    params: [
+      { id: "knot", type: "select", v: "trinity", l: { en: "Knot", de: "Knoten" }, o: KNOT_LIST.map(([v, en, de]) => ({ v, l: { en, de } })) },
+      { id: "look", type: "select", v: "tube", l: { en: "Look", de: "Aussehen" },
+        o: [{ v: "tube", l: { en: "Round 3D strands", de: "Runde 3D-Stränge" } }, { v: "ribbon", l: { en: "Flat ribbon with outline", de: "Flaches Band mit Kontur" } },
+            { v: "line", l: { en: "Fine line (gaps at the unders)", de: "Feine Linie (Lücken unten)" } }] },
+      { id: "thick", type: "range", min: 0.3, max: 1.6, step: 0.05, v: 1, l: { en: "Strand width", de: "Strangbreite" } },
+      { id: "cmode", type: "select", v: "loop", l: { en: "Colouring", de: "Färbung" },
+        o: [{ v: "loop", l: { en: "One colour per band", de: "Eine Farbe pro Band" } }, { v: "along", l: { en: "Colours along the band", de: "Farben entlang des Bands" } },
+            { v: "one", l: { en: "One colour", de: "Eine Farbe" } }] },
+      { id: "pal", type: "select", v: "gold", l: { en: "Colours", de: "Farben" }, o: palOpts() },
+      { id: "outline", type: "color", v: "#0b0905", l: { en: "Outline", de: "Kontur" } },
+      { id: "bg", type: "color", v: "#07080d", l: { en: "Background", de: "Hintergrund" } },
+      { id: "secs", type: "range", min: 1, max: 12, step: 0.5, v: 4, l: { en: "Drawing time (s)", de: "Zeichendauer (s)" } },
+    ],
+    presets: [
+      { n: { en: "Golden trinity", de: "Goldene Dreifaltigkeit" }, v: { knot: "trinity", look: "tube", pal: "gold", cmode: "one" } },
+      { n: { en: "Book of Kells", de: "Book of Kells" }, v: { knot: "square", look: "ribbon", pal: "rainbow", cmode: "loop", bg: "#efe3c4", outline: "#2a1a08", thick: 0.9 } },
+      { n: { en: "Neon endless knot", de: "Neon-Endlosknoten" }, v: { knot: "endless", look: "tube", pal: "neon", cmode: "along" } },
+      { n: { en: "Rose heart", de: "Rosé-Herz" }, v: { knot: "heart", look: "tube", pal: "sunset", cmode: "along", thick: 0.85 } },
+      { n: { en: "Gold line Dara", de: "Goldlinie Dara" }, v: { knot: "dara", look: "line", pal: "gold", cmode: "one", thick: 0.5 } },
+      { n: { en: "Christmas shield", de: "Weihnachtsschild" }, v: { knot: "shield", look: "ribbon", pal: "xmas", cmode: "loop", thick: 0.9 } },
+    ],
+    random: () => ({ knot: pick(KNOT_LIST)[0], look: pick(["tube", "tube", "ribbon", "line"]), cmode: pick(["loop", "along", "one"]),
+                     pal: pick(Object.keys(PALETTES)), thick: +rnd(0.6, 1.2).toFixed(2) }),
+    create(ctx, W, P) {
+      const K = knotData(P.knot);
+      if (!K) { clear(ctx, W, P.bg); return { step: () => 1 }; }
+      const sc = 0.84 * W, ox = W / 2, oy = W / 2;
+      const bw = Math.max(1.2, K.w * sc * P.thick * (P.look === "line" ? 0.35 : 0.62));
+      const nL = K.loops.length;
+      const colour = (li, f) => {
+        if (P.cmode === "one") return pal(P.pal, 0.62);
+        if (P.cmode === "along") { const u = (f + li * 0.17) % 1; return pal(P.pal, 1 - Math.abs(2 * u - 1)); }   // there and back: no jump
+        return pal(P.pal, nL > 1 ? 0.15 + 0.8 * li / (nL - 1) : 0.62);
+      };
+      const bgc = hex(P.bg);
+      // crossings: where a band is on top (height at its maximum) - redrawn there so it lies over the other band
+      const cross = [];
+      K.loops.forEach((L, li) => {
+        const n = L.n;
+        for (let i = 0; i < n; i++) {
+          const z = L.z[i];
+          if (z > 0.97 && z >= L.z[(i + n - 1) % n] && z > L.z[(i + 1) % n]) cross.push({ li, i });
+        }
+      });
+      const seg = (L) => { let d = 0; for (let i = 0; i < L.n; i++) { const j = (i + 1) % L.n; d += Math.hypot(L.x[j] - L.x[i], L.y[j] - L.y[i]); } return d * sc / L.n; };
+      const segLen = K.loops.map(seg);
+      const R = 1.2 * bw;                                     // size of the circle redrawn at a crossing
+      const at = (L, i) => ((i % L.n) + L.n) % L.n;
+      let g = ctx;                                             // where band() draws: the picture, or the patch canvas
+      function trace(L, a, e) {                               // points a..e (may run past the end: wraps)
+        g.beginPath(); g.moveTo(ox + L.x[at(L, a)] * sc, oy + L.y[at(L, a)] * sc);
+        for (let i = a + 1; i <= e; i++) { const k = at(L, i); g.lineTo(ox + L.x[k] * sc, oy + L.y[k] * sc); }
+      }
+      // one band (or part of it) with outline and shading; long parts are split only for colours along the band
+      function band(li, a, e, closed) {
+        const L = K.loops[li], CH = P.cmode === "along" ? 24 : 1e9;
+        g.lineJoin = "round"; g.lineCap = closed ? "butt" : "round";
+        trace(L, a, e); if (closed) g.closePath();
+        if (P.look === "line") { g.strokeStyle = P.bg; g.lineWidth = bw * 4.2; }
+        else { g.strokeStyle = P.outline; g.lineWidth = bw * (P.look === "tube" ? 1.16 : 1.32); }
+        g.stroke();
+        const layers = P.look === "tube" ? [[1.0, 0.5], [0.86, 0.66], [0.72, 0.8], [0.58, 0.92], [0.44, 1.02], [0.3, 1.12], [0.16, 1.24]]
+                     : P.look === "ribbon" ? [[1, 1], [0.12, 1.35]] : [[1, 1]];
+        for (const [wf, lf] of layers) {
+          g.lineWidth = bw * wf;
+          for (let c0 = a; c0 < e; c0 += CH) {
+            const c1 = Math.min(e, c0 + CH);
+            const c = colour(li, at(L, (c0 + c1) >> 1) / L.n);
+            g.strokeStyle = P.look === "tube" ? rgb(lf <= 1 ? mix(bgc.map(v => v * 0.2), c, lf) : mix(c, [255, 255, 255], (lf - 1) * 2.2))
+                            : P.look === "ribbon" && lf > 1 ? rgb(mix(c, [255, 255, 255], 0.35), 0.7) : rgb(c);
+            if (CH < 1e9 || !closed) { trace(L, c0, Math.min(e, c1 + 1)); } else { trace(L, a, e); g.closePath(); }
+            g.stroke();
+            if (CH >= 1e9) break;
+          }
+        }
+      }
+      const patch = document.createElement("canvas"); patch.width = patch.height = W; const pg = patch.getContext("2d");
+      const t0 = { v: 0 };
+      return {
+        step() {
+          let f = 1;
+          if (!P._fast) { const now = performance.now(); if (!t0.v) t0.v = now; f = Math.min(1, (now - t0.v) / (P.secs * 1000)); }
+          clear(ctx, W, P.bg);
+          ctx.globalCompositeOperation = "source-over";
+          const upto = K.loops.map(L => Math.floor(f * L.n));
+          K.loops.forEach((L, li) => { if (f >= 1) band(li, 0, L.n, true); else if (upto[li] > 0) band(li, 0, upto[li], false); });
+          for (const c of cross) {
+            const L = K.loops[c.li];
+            if (f < 1 && c.i + 2 > upto[c.li]) continue;
+            const m = Math.ceil((R + 1.5 * bw) / Math.max(0.5, segLen[c.li]));
+            let a = c.i - m, e = c.i + m;
+            if (f < 1) { a = Math.max(0, a); e = Math.min(upto[c.li], e); }
+            // the over band is drawn whole on a hidden canvas, then copied inside a small circle: no seams at the edge
+            const px = ox + L.x[c.i] * sc, py = oy + L.y[c.i] * sc, x0 = Math.max(0, Math.floor(px - R - 2)), y0 = Math.max(0, Math.floor(py - R - 2));
+            const sz = Math.ceil(2 * R + 4);
+            pg.setTransform(1, 0, 0, 1, 0, 0); pg.clearRect(x0, y0, sz, sz);
+            g = pg; band(c.li, a, e, false); g = ctx;
+            ctx.save();
+            ctx.beginPath(); ctx.arc(px, py, R, 0, TAU); ctx.clip();
+            ctx.drawImage(patch, x0, y0, sz, sz, x0, y0, sz, sz);
+            ctx.restore();
+          }
+          return f;
+        }
+      };
+    }
+  });
+
   const CFG = (window.MatArtConfig && window.MatArtConfig.creators) || {};
   window.MatArtCreators = { list: C.filter(x => CFG[x.id] !== false), all: C, PALETTES, pal };
 })();
