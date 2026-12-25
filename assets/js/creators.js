@@ -774,12 +774,9 @@
 
   // ================= 10. Celtic knot =================
   const KNOT_LIST = [
-    ["trinity", "Trinity knot", "Dreifaltigkeitsknoten"], ["trinity_c", "Trinity with circle", "Dreifaltigkeit mit Kreis"],
-    ["quaternary", "Quaternary knot", "Vierpassknoten"], ["solomon", "Solomon's knot", "Salomonsknoten"],
-    ["endless", "Endless knot", "Endloser Knoten"], ["square", "Square knot (Book of Kells)", "Quadratknoten (Book of Kells)"],
-    ["dara", "Dara knot", "Dara-Knoten"], ["heart", "Celtic heart", "Keltisches Herz"], ["cross", "Celtic cross", "Keltisches Kreuz"],
-    ["shield", "Round shield", "Runder Schild"], ["flower", "Eight-petal flower", "Achtblättrige Blume"],
-    ["ring", "Woven ring", "Geflochtener Ring"], ["rosette", "Mandala rosette", "Mandala-Rosette"], ["star8", "8-point star", "Achtzackiger Stern"],
+    ["trinity", "Trinity knot", "Dreifaltigkeitsknoten"], ["endless", "Endless knot", "Endloser Knoten"],
+    ["square", "Square knot (Book of Kells)", "Quadratknoten (Book of Kells)"], ["heart", "Celtic heart", "Keltisches Herz"],
+    ["shield", "Round shield", "Runder Schild"],
   ];
   const _knotCache = {};
   function knotData(id) {
@@ -820,7 +817,7 @@
       { n: { en: "Book of Kells", de: "Book of Kells" }, v: { knot: "square", look: "ribbon", pal: "rainbow", cmode: "loop", bg: "#efe3c4", outline: "#2a1a08", thick: 0.9 } },
       { n: { en: "Neon endless knot", de: "Neon-Endlosknoten" }, v: { knot: "endless", look: "tube", pal: "neon", cmode: "along" } },
       { n: { en: "Rose heart", de: "Rosé-Herz" }, v: { knot: "heart", look: "tube", pal: "sunset", cmode: "along", thick: 0.85 } },
-      { n: { en: "Gold line Dara", de: "Goldlinie Dara" }, v: { knot: "dara", look: "line", pal: "gold", cmode: "one", thick: 0.5 } },
+      { n: { en: "Gold line endless knot", de: "Goldlinie Endlosknoten" }, v: { knot: "endless", look: "line", pal: "gold", cmode: "one", thick: 0.5 } },
       { n: { en: "Christmas shield", de: "Weihnachtsschild" }, v: { knot: "shield", look: "ribbon", pal: "xmas", cmode: "loop", thick: 0.9 } },
     ],
     random: () => ({ knot: pick(KNOT_LIST)[0], look: pick(["tube", "tube", "ribbon", "line"]), cmode: pick(["loop", "along", "one"]),
