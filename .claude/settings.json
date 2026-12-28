@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "agent-hub": {
+      "source": { "source": "github", "repo": "salah85/agent-hub" }
+    }
+  },
+  "enabledPlugins": {
+    "studio@agent-hub": true
+  },
+  "agent": "matartlab"
+}
