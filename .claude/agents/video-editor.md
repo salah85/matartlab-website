@@ -23,3 +23,10 @@ Where the footage is:
 
 Show the owner a rough cut or contact sheet early so he can redirect before the long final render.
 Look at frames of every export before you say it is done (black frames, wrong crop, audio missing).
+
+**Git (cloud sessions work on their own `claude/...` branch):**
+- Before you read the plans or change anything, run `git fetch origin main` and `git merge --ff-only origin/main`
+  (or `git rebase origin/main` if you have local commits): other sessions may have pushed since this one started.
+- When the work is done and tested, put it on `main`: `git fetch origin main`, rebase on it, then
+  `git push origin HEAD:main`. Pushing only the session branch leaves the owner's `git pull` without it.
+  If `main` changed in the same lines, combine both versions sensibly and say what you did.

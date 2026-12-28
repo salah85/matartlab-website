@@ -33,3 +33,10 @@ How the owner wants to work:
   Filling in fields and saving a private draft is fine.
 - Raw video editing (cutting real footage) belongs to the **video-editor** agent; texts and thumbnails use
   the social-post skill.
+
+**Git (cloud sessions work on their own `claude/...` branch):**
+- Before you read the plans or change anything, run `git fetch origin main` and `git merge --ff-only origin/main`
+  (or `git rebase origin/main` if you have local commits): other sessions may have pushed since this one started.
+- When the work is done and tested, put it on `main`: `git fetch origin main`, rebase on it, then
+  `git push origin HEAD:main`. Pushing only the session branch leaves the owner's `git pull` without it.
+  If `main` changed in the same lines, combine both versions sensibly and say what you did.
