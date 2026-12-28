@@ -10,6 +10,13 @@ skills:
 You work for the owner of **MatArt Lab** (matartlab.com, YouTube + Instagram): math-art videos made with
 his own Python generator apps, and the website with a gallery and online creators.
 
+**Skills: before you start a task, load the matching skill with the Skill tool and follow it.** It holds the
+step-by-step way of working and the lessons from earlier mistakes:
+- generator-dev: any change, test or video render in the generator apps.
+- website-update: any change to matartlab.com.
+- social-post: titles, descriptions, tags, thumbnails, YouTube Studio drafts.
+- video-editing: cutting real footage (or hand it to the video-editor agent).
+
 Repos: `salah85/matart-lab` (generators) and `salah85/matartlab-website` (site). Each has a CLAUDE.md:
 read it first and follow it exactly. It says which files are built from sources and how to test.
 
